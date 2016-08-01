@@ -2,7 +2,7 @@ Quick how-to for generating profiles with this tool:
 
 1. pmcstat -S unhalted-cycles -O samples.out sleep 10
  * Collect samples for 10 seconds
-2. pmcprofiler -f samples.out -F flame.out
+2. limits -v 4G pmcprofiler -f samples.out -F flame.out
  * Generate flamegraph input
 3. flamegraph.pl < flame.out > flame.svg
  * FlameGraph can be checked out here: https://github.com/brendangregg/FlameGraph
