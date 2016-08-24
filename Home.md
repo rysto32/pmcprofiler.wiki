@@ -1,5 +1,8 @@
 Quick how-to for generating profiles with this tool:
 
+1. kenv kern.hwpmc.callchaindepth="32"
+ * put 'kern.hwpmc.callchaindepth="32"' in /boot/loader.conf to persist this across a reboot
+1. kldload hwpmc
 1. pmcstat -S unhalted-cycles -O samples.out sleep 10
  * Collect samples for 10 seconds
 2. limits -v 4G pmcprofiler -f samples.out -F flame.out
